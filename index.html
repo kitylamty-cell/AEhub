@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AEHub — Каталог плагинов и скриптов для Adobe After Effects</title>
+  <style>
+    :root {
+      /* Official Adobe After Effects Logo Palette */
+      --ae-deep-navy: #00005B;
+      --ae-dark-bg: #070720;
+      --ae-surface: #0E0E34;
+      --ae-surface-hover: #141447;
+      --ae-border: #24246E;
+      --ae-lavender: #9999FF;
+      --ae-lavender-bright: #B8B8FF;
+      --ae-lavender-soft: rgba(153, 153, 255, 0.14);
+      --ae-text: #F4F4FF;
+      --ae-muted: #A6A6D6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at 18% 0%, #141459 0%, var(--ae-dark-bg) 60%);
+      color: var(--ae-text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
+
+    /* Clean Friendly Header */
+    header {
+      background: rgba(7, 7, 32, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--ae-border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ae-text);
+      font-weight: 800;
+      font-size: 20px;
+    }
+    .ae-logo-square {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--ae-deep-navy);
+      border: 2px solid var(--ae-lavender);
+      color: var(--ae-lavender);
+      font-weight: 800;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: -0.5px;
+      box-shadow: 0 4px 16px rgba(153, 153, 255, 0.22);
+    }
+    .nav-buttons { display: flex; gap: 10px; align-items: center; }
+
+    .btn {
+      padding: 10px 18px;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--ae-border);
+      background: var(--ae-surface);
+      color: var(--ae-text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.18s ease;
+    }
+    .btn:hover {
+      border-color: var(--ae-lavender);
+      background: var(--ae-surface-hover);
+    }
+    .btn-primary {
+      background: var(--ae-lavender);
+      border-color: var(--ae-lavender);
+      color: var(--ae-deep-navy);
+      font-weight: 700;
+    }
+    .btn-primary:hover {
+      background: var(--ae-lavender-bright);
+      border-color: var(--ae-lavender-bright);
+      transform: translateY(-1px);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 52px 0 34px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: var(--ae-lavender-soft);
+      border: 1px solid rgba(153, 153, 255, 0.35);
+      color: var(--ae-lavender-bright);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 4.4vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      margin-bottom: 14px;
+      color: #FFFFFF;
+    }
+    .hero h1 span { color: var(--ae-lavender); }
+    .hero p {
+      max-width: 660px;
+      margin: 0 auto 26px;
+      color: var(--ae-muted);
+      font-size: 16px;
+    }
+
+    /* Search & Category Pills */
+    .filter-panel {
+      background: var(--ae-surface);
+      border: 1px solid var(--ae-border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 26px;
+    }
+    .search-input {
+      flex: 1 1 260px;
+      padding: 11px 15px;
+      border-radius: 11px;
+      border: 1px solid var(--ae-border);
+      background: var(--ae-dark-bg);
+      color: #FFFFFF;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-input::placeholder { color: #7878B0; }
+    .search-input:focus { border-color: var(--ae-lavender); }
+
+    .categories { display: flex; gap: 8px; flex-wrap: wrap; }
+    .cat-pill {
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--ae-border);
+      background: var(--ae-dark-bg);
+      color: var(--ae-muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .cat-pill:hover { border-color: var(--ae-lavender); color: #FFFFFF; }
+    .cat-pill.active {
+      background: var(--ae-deep-navy);
+      border-color: var(--ae-lavender);
+      color: var(--ae-lavender-bright);
+    }
+
+    /* Friendly Card Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 20px;
+      padding-bottom: 60px;
+    }
+    .card {
+      background: var(--ae-surface);
+      border: 1px solid var(--ae-border);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--ae-lavender);
+      box-shadow: 0 12px 28px rgba(0, 0, 91, 0.55);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .cat-tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 8px;
+      background: var(--ae-lavender-soft);
+      color: var(--ae-lavender-bright);
+    }
+    .ver-text {
+      font-size: 12px;
+      color: var(--ae-muted);
+      font-weight: 600;
+    }
+    .card h3 {
+      font-size: 19px;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--ae-muted);
+      margin-bottom: 18px;
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--ae-muted);
+      padding-top: 12px;
+      border-top: 1px solid var(--ae-border);
+      margin-bottom: 14px;
+    }
+    .card-actions { display: flex; gap: 10px; }
+
+    /* Modals */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 4, 20, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      background: var(--ae-surface);
+      border: 1px solid var(--ae-lavender);
+      border-radius: 18px;
+      max-width: 520px;
+      width: 100%;
+      padding: 24px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--ae-muted);
+      font-size: 24px;
+      cursor: pointer;
+    }
+    .steps-box {
+      background: var(--ae-dark-bg);
+      border: 1px solid var(--ae-border);
+      border-radius: 12px;
+      padding: 14px;
+      white-space: pre-line;
+      font-size: 13.5px;
+      color: var(--ae-text);
+      margin: 14px 0 18px;
+    }
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 13px;
+      color: var(--ae-muted);
+      margin-bottom: 5px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--ae-border);
+      background: var(--ae-dark-bg);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    footer {
+      border-top: 1px solid var(--ae-border);
+      padding: 22px 0;
+      text-align: center;
+      color: var(--ae-muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="brand">
+        <span class="ae-logo-square">Ae</span>
+        <span>AEHub <small style="color:var(--ae-muted);font-weight:500;font-size:13px;">Plugins &amp; Scripts</small></span>
+      </a>
+      <div class="nav-buttons">
+        <button class="btn" id="historyBtn">Мои загрузки (<span id="dlCount">0</span>)</button>
+        <button class="btn btn-primary" id="addBtn">+ Добавить скрипт</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-badge">Библиотека инструментов для Adobe After Effects</div>
+      <h1>Плагины и скрипты для <span>After Effects</span> в один клик</h1>
+      <p>Удобный каталог проверенных .jsx-скриптов для анимации, шейка камеры, оптического свечения и работы со слоями — с понятной инструкцией и мгновенной загрузкой.</p>
+    </section>
+
+    <section class="filter-panel">
+      <input type="text" id="searchInput" class="search-input" placeholder="Поиск плагина по названию или эффекту..." />
+      <div class="categories">
+        <button class="cat-pill active" data-cat="all">Все</button>
+        <button class="cat-pill" data-cat="Камера и движение">Камера и движение</button>
+        <button class="cat-pill" data-cat="Свет и глоу">Свет и глоу</button>
+        <button class="cat-pill" data-cat="Анимация и графики">Анимация и графики</button>
+        <button class="cat-pill" data-cat="Утилиты и риггинг">Утилиты и риггинг</button>
+      </div>
+    </section>
+
+    <section class="cards-grid" id="cardsGrid">
+      {% for p in plugins %}
+      <article class="card plugin-item"
+               data-id="{{ p.id }}"
+               data-title="{{ p.title }}"
+               data-cat="{{ p.category }}"
+               data-desc="{{ p.description }}"
+               data-guide="{{ p.install_guide }}"
+               data-file="{{ p.filename }}">
+        <div>
+          <div class="card-top">
+            <span class="cat-tag">{{ p.category }}</span>
+            <span class="ver-text">{{ p.ae_version }}</span>
+          </div>
+          <h3>{{ p.title }}</h3>
+          <p>{{ p.description }}</p>
+        </div>
+        <div>
+          <div class="card-meta">
+            <span>Файл: <strong>{{ p.filename }}</strong> ({{ p.file_size }})</span>
+            <span>★ {{ p.rating }} • <strong class="cnt">{{ p.downloads }}</strong></span>
+          </div>
+          <div class="card-actions">
+            <a href="/download/{{ p.id }}" class="btn btn-primary dl-link" style="flex:1;" data-title="{{ p.title }}" data-file="{{ p.filename }}">
+              ⬇ Скачать
+            </a>
+            <button class="btn info-btn">Как установить</button>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      AEHub — Веб-каталог скриптов и плагинов для Adobe After Effects
+    </div>
+  </footer>
+
+  <!-- Modal: Install Instructions -->
+  <div class="modal-bg" id="infoModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="infoTitle"></h3>
+        <button class="close-btn" data-close="infoModal">&times;</button>
+      </div>
+      <p id="infoDesc" style="color:var(--ae-muted);font-size:14px;"></p>
+      <div class="steps-box" id="infoGuide"></div>
+      <a href="#" id="infoDl" class="btn btn-primary" style="width:100%;">⬇ Скачать файл</a>
+    </div>
+  </div>
+
+  <!-- Modal: Add New Script -->
+  <div class="modal-bg" id="addModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Добавить скрипт (.jsx) в каталог</h3>
+        <button class="close-btn" data-close="addModal">&times;</button>
+      </div>
+      <form id="addForm">
+        <div class="field"><label>Название</label><input name="title" required placeholder="Например: SmoothZoom Pro v1.0" /></div>
+        <div class="field">
+          <label>Категория</label>
+          <select name="category">
+            <option value="Камера и движение">Камера и движение</option>
+            <option value="Свет и глоу">Свет и глоу</option>
+            <option value="Анимация и графики">Анимация и графики</option>
+            <option value="Утилиты и риггинг">Утилиты и риггинг</option>
+          </select>
+        </div>
+        <div class="field"><label>Совместимость</label><input name="ae_version" value="AE CC 2020 – 2026" /></div>
+        <div class="field"><label>Краткое описание</label><textarea name="description" rows="2" required></textarea></div>
+        <div class="field"><label>Код скрипта .JSX (необязательно)</label><textarea name="script_code" rows="4"></textarea></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Опубликовать в каталоге</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Download History -->
+  <div class="modal-bg" id="historyModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>История скачиваний</h3>
+        <button class="close-btn" data-close="historyModal">&times;</button>
+      </div>
+      <div id="historyBody" style="font-size:14px;color:var(--ae-muted);">Вы ещё не скачивали скрипты.</div>
+    </div>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById("searchInput");
+    const catPills = document.querySelectorAll(".cat-pill");
+    let activeCat = "all";
+
+    function applyFilter() {
+      const q = searchInput.value.trim().toLowerCase();
+      document.querySelectorAll(".plugin-item").forEach(el => {
+        const matchCat = activeCat === "all" || el.dataset.cat === activeCat;
+        const matchQuery = !q || el.dataset.title.toLowerCase().includes(q) || el.dataset.desc.toLowerCase().includes(q);
+        el.style.display = (matchCat && matchQuery) ? "flex" : "none";
+      });
+    }
+
+    searchInput.addEventListener("input", applyFilter);
+    catPills.forEach(b => b.addEventListener("click", () => {
+      catPills.forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      activeCat = b.dataset.cat;
+      applyFilter();
+    }));
+
+    function openM(id) { document.getElementById(id).classList.add("open"); }
+    function closeM(id) { document.getElementById(id).classList.remove("open"); }
+    document.querySelectorAll(".close-btn").forEach(b => b.addEventListener("click", () => closeM(b.dataset.close)));
+    document.querySelectorAll(".modal-bg").forEach(bg => bg.addEventListener("click", e => { if (e.target === bg) closeM(bg.id); }));
+
+    document.getElementById("addBtn").addEventListener("click", () => openM("addModal"));
+
+    document.querySelectorAll(".info-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const card = btn.closest(".plugin-item");
+        document.getElementById("infoTitle").textContent = card.dataset.title;
+        document.getElementById("infoDesc").textContent = card.dataset.desc;
+        document.getElementById("infoGuide").textContent = card.dataset.guide;
+        const dl = document.getElementById("infoDl");
+        dl.href = "/download/" + card.dataset.id;
+        dl.textContent = "⬇ Скачать " + card.dataset.file;
+        openM("infoModal");
+      });
+    });
+
+    function loadHist() {
+      try { return JSON.parse(localStorage.getItem("ae_brand_hist") || "[]"); } catch { return []; }
+    }
+    function refreshBadge() {
+      document.getElementById("dlCount").textContent = loadHist().length;
+    }
+    refreshBadge();
+
+    document.querySelectorAll(".dl-link").forEach(a => {
+      a.addEventListener("click", () => {
+        const card = a.closest(".plugin-item");
+        const cntEl = card.querySelector(".cnt");
+        cntEl.textContent = parseInt(cntEl.textContent || "0", 10) + 1;
+        const h = loadHist();
+        h.unshift({ title: a.dataset.title, file: a.dataset.file, dt: new Date().toLocaleString("ru-RU") });
+        localStorage.setItem("ae_brand_hist", JSON.stringify(h.slice(0, 25)));
+        refreshBadge();
+      });
+    });
+
+    document.getElementById("historyBtn").addEventListener("click", () => {
+      const h = loadHist();
+      const box = document.getElementById("historyBody");
+      box.innerHTML = h.length
+        ? h.map(x => `<div style="padding:9px 0;border-bottom:1px solid var(--ae-border);"><strong style="color:#fff;">${x.title}</strong> (${x.file})<br><small>${x.dt}</small></div>`).join("")
+        : "Вы ещё не скачивали скрипты.";
+      openM("historyModal");
+    });
+
+    document.getElementById("addForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const payload = Object.fromEntries(new FormData(e.target).entries());
+      const res = await fetch("/api/plugins", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) location.reload();
+      else alert("Ошибка сохранения скрипта");
+    });
+  </script>
+</body>
+</html>
